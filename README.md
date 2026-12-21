@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Quantum Computing for Distributed Scientific Data Placement and Resource Optimization
 
 **A scientific computing platform exploring intelligent data placement, distributed resource allocation, workload scheduling, and quantum-inspired optimization.**
