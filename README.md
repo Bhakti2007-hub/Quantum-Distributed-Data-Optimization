@@ -1,66 +1,264 @@
 # Quantum Computing for Distributed Scientific Data Placement and Resource Optimization
 
-An independent, research-oriented full-stack computational platform exploring classical, quantum-inspired, and local Qiskit simulator optimization methods for distributed scientific data placement, transfer-cost minimization, and workload scheduling.
+**A scientific computing platform exploring intelligent data placement, distributed resource allocation, workload scheduling, and quantum-inspired optimization.**
 
-> **Independent Academic Research Notice:** Inspired by public research on quantum optimization for scientific grid computing ([quantum.cern/quantum-optimisation-grid-computing](https://quantum.cern/quantum-optimisation-grid-computing)). This project has **no affiliation, partnership, or infrastructure access with CERN**. All topologies, datasets, and job queues are clearly labelled **synthetic test scenarios**. No claim of quantum advantage is made.
-
----
-
-## Honest Computational Taxonomy
-
-| Solver | Category | Implementation | Execution Environment |
-|---|---|---|---|
-| Greedy Placement | Classical | Deterministic capacity-aware heuristic (`freq × size` ordering) | Local CPU (Python / NumPy) |
-| Simulated Annealing | Classical | Metropolis-Hastings relocations & pairwise swaps | Local CPU (Python / NumPy) |
-| Exact MILP | Classical (Exact) | `scipy.optimize.milp` (HiGHS branch-and-bound solver) | Local CPU (Proven global optimum for linear model) |
-| SQA / PIMC | **Quantum-Inspired** | Path-Integral Monte Carlo with Suzuki-Trotter slices | Local CPU (NOT quantum hardware) |
-| QAOA (`p=1..3`) | **Quantum Simulator** | Genuine Qiskit `QuantumCircuit` (H, RZ, RZZ, RX) + COBYLA + `Statevector` | Local noiseless simulator (≤12 qubits; NOT physical QPU) |
+<p align="center">
+  DISTRIBUTED COMPUTING · QUANTUM OPTIMIZATION · SCIENTIFIC DATA INFRASTRUCTURE
+</p>
 
 ---
 
-## Architecture
+## 01. Project Overview
 
-- **`backend/`** — Python 3.12 + FastAPI + Pydantic + NumPy + SciPy + Qiskit 2.x + SQLAlchemy (SQLite) + ReportLab (PDF export)
-  - `app/services/network/` — Live Dijkstra shortest-path routing respecting node/link failures
-  - `app/services/placement/` — Exact mathematical cost objective (`α·Latency + β·Transfer + γ·StorageEnergy + δ·Locality`)
-  - `app/services/optimization/` — Greedy, Simulated Annealing, and Exact MILP (HiGHS)
-  - `app/services/quantum/` — Exact QUBO matrix & Ising Hamiltonian converter, SQA (PIMC), and Qiskit Statevector QAOA
-  - `app/services/scheduling/` — Discrete-event job scheduler (`fifo`, `priority`, `locality_aware`, `load_balanced`)
-  - `app/services/data_movement/` — Multi-hop transfer legs, residual bandwidth duration, cost, congestion & locality gain
-  - `app/services/reporting/` — SHA-256 reproducibility hashes, CSV & ReportLab PDF export
-  - `datasets/synthetic_grid.py` — 3 reproducible synthetic scenarios (9-qubit, 12-qubit, and 48-qubit multi-tier grid)
-  - `tests/test_platform.py` — 10 pytest unit & API integration tests
-- **`frontend/`** — React + TypeScript + Vite + Three.js (3D WebGL Observatory) + Recharts + Lucide Icons
-  - Styled with the **Electric Orchid** design system (`#170F20`, `#21182A`, `#422052`, `#8152A3`, `#D6E34A`, `#F2B544`, `#F3EDF7`, `#B7A7C1`, `#493553`)
-  - Typography: `Space Grotesk`, `Inter`, `IBM Plex Mono`
-  - 10 functional pages: Mission Control, Network Observatory, Data Placement, Classical Computing, Quantum Laboratory, Workload Scheduler, Data Movement, Performance Analysis, Experiment Archive, Documentation
+Large-scale scientific research environments generate and process enormous volumes of data. Distributed computing infrastructure must decide where data should be stored, how workloads should be assigned, and how information should move between geographically distributed computing resources.
 
----
+These decisions involve multiple competing factors, including storage capacity, network bandwidth, access frequency, transfer costs, processing demand, and resource availability.
 
-## Running Locally (Windows PowerShell)
+This project explores computational approaches to these challenges through a distributed scientific data optimization platform.
 
-### 1. Start the FastAPI Backend
-```powershell
-cd backend
-python -m uvicorn app.main:app --reload --port 8010
+It provides an engineering environment for modelling distributed infrastructure, evaluating data placement strategies, and comparing classical optimization methods with quantum and quantum-inspired approaches.
+
+> This is an independent academic engineering project inspired by publicly available research directions. It is not an official CERN project or collaboration.
+
+## 02. Problem Statement
+
+Distributed scientific computing environments face several interconnected challenges:
+
+- Efficient placement of large scientific datasets.
+- Limited storage and computational resources.
+- Network bandwidth constraints.
+- Data transfer overhead between computing locations.
+- Workload scheduling across distributed infrastructure.
+- Balancing performance, resource utilization, and operational cost.
+- Selecting appropriate optimization methods for complex allocation problems.
+
+The platform investigates how mathematical optimization and computational modelling can support these decisions.
+
+## 03. Computational Methodology
+
+The system is organized around a distributed optimization workflow.
+
+| Stage | Computational Objective |
+|---|---|
+| Infrastructure Modelling | Represent distributed computing locations and resources |
+| Workload Analysis | Describe data access and processing requirements |
+| Data Placement | Evaluate suitable storage locations |
+| Resource Allocation | Assign workloads under resource constraints |
+| Network Optimization | Analyze data movement and transfer costs |
+| Algorithm Evaluation | Compare alternative optimization strategies |
+| Experiment Analysis | Record results and evaluate performance |
+
+## 04. Platform Modules
+
+### Distributed Network Observatory
+
+Visualize computing locations, network connections, available resources, and data movement relationships.
+
+### Data Placement Engine
+
+Explore data allocation decisions using storage availability, access requirements, and placement constraints.
+
+### Classical Optimization Laboratory
+
+Investigate classical optimization approaches and establish reproducible baseline results.
+
+### Quantum Optimization Laboratory
+
+Explore QUBO representations, quantum-inspired methods, and supported quantum simulation experiments.
+
+### Workload Scheduler
+
+Model workload allocation across distributed computing resources.
+
+### Data Movement Intelligence
+
+Analyze transfer paths, data movement costs, and network utilization.
+
+### Performance Analysis
+
+Compare algorithm outputs using consistent evaluation metrics.
+
+### Experiment Archive
+
+Organize computational experiments and their configurations and results.
+
+## 05. Technology Architecture
+
+**Frontend**
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Three.js / React Three Fiber, where used
+- Framer Motion
+
+**Backend**
+
+- Python
+- FastAPI
+- Pydantic
+
+**Scientific and Optimization Computing**
+
+- NumPy
+- Pandas
+- SciPy
+- NetworkX
+- Qiskit, where supported
+
+The actual implementation and installed dependencies should be reflected in the project configuration files.
+
+## 06. Classical and Quantum Optimization
+
+Classical optimization provides the practical baseline for distributed resource allocation and data placement.
+
+Potential approaches include:
+
+- Greedy allocation strategies.
+- Constraint-based optimization.
+- Integer or linear programming formulations.
+- Simulated annealing.
+- Graph-based resource analysis.
+
+Quantum computing offers additional ways to investigate selected combinatorial optimization problems.
+
+Potential experimental directions include:
+
+- Quadratic Unconstrained Binary Optimization (QUBO).
+- Binary decision-variable representations.
+- Quantum-inspired optimization.
+- Quantum annealing formulations.
+- Variational quantum algorithms.
+- Classical and quantum-simulator comparisons.
+
+Quantum advantage is not assumed. Any performance claim must be supported by reproducible experiments and appropriate classical baselines.
+
+## 07. Research Foundation
+
+The project is inspired by research into optimization of scientific data placement and movement in distributed computing infrastructure.
+
+Research directions include:
+
+- CERN Quantum Technology Initiative.
+- Worldwide LHC Computing Grid.
+- Scientific data management.
+- Distributed resource optimization.
+- Quantum optimization for computing infrastructure.
+
+**Reference material**
+
+- [CERN Quantum Technology Initiative](https://quantum.cern/)
+- [CERN — Quantum Optimization for Grid Computing](https://quantum.cern/quantum-optimisation-grid-computing)
+- [CERN OpenLab](https://openlab.cern/)
+- [IBM Quantum Learning](https://quantum.cloud.ibm.com/learning)
+- [Qiskit Documentation](https://docs.quantum.ibm.com/)
+
+## 08. Application Screenshots
+
+Capture these screenshots directly from the running application and save the actual image files in `docs/screenshots/`.
+
+### Main Command Center
+
+### Distributed Network Observatory
+
+### Data Placement Workspace
+
+### Quantum Optimization Laboratory
+
+### Performance Analysis
+
+## 09. Project Structure
+
+```text
+Quantum-Distributed-Data-Optimization/
+│
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── hooks/
+│       ├── services/
+│       ├── types/
+│       └── utils/
+│
+├── backend/
+│   └── app/
+│       ├── api/
+│       ├── core/
+│       ├── schemas/
+│       ├── services/
+│       └── main.py
+│
+├── docs/
+│   └── screenshots/
+│
+├── .env.example
+├── .gitignore
+└── README.md
 ```
-API docs are available at `http://127.0.0.1:8010/docs`.
 
-### 2. Start the React + Vite Frontend
+The directory structure may differ according to the implemented application.
+
+## 10. Local Development
+
+### Frontend
+
+Open a VS Code terminal:
+
 ```powershell
 cd frontend
+npm install
 npm run dev
 ```
-Open `http://localhost:5173`. (Vite proxies `/api` requests automatically to `http://127.0.0.1:8010`.)
 
-### 3. Run Backend Tests
+### Backend
+
+Open a second VS Code terminal from the project root:
+
 ```powershell
 cd backend
-python -m pytest -v
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload
 ```
 
-### 4. Production Type-Check & Build
-```powershell
-cd frontend
-npm run build
-```
+Use the local URLs printed by the development servers.
+
+If the project uses different scripts or backend entry points, follow its actual `package.json` and backend configuration.
+
+## 11. Engineering Principles
+
+- Use reproducible computational experiments.
+- Respect storage and network resource constraints.
+- Separate infrastructure modelling from optimization logic.
+- Compare optimization approaches using consistent metrics.
+- Distinguish quantum simulation from quantum hardware execution.
+- Avoid unsupported quantum advantage claims.
+- Document assumptions, limitations, and model configurations.
+
+## 12. Future Research Directions
+
+- Larger distributed infrastructure models.
+- More realistic scientific workload traces.
+- Advanced graph-based placement algorithms.
+- Multi-objective resource optimization.
+- Hybrid quantum-classical optimization.
+- Reproducible algorithm benchmarking.
+- Scalability and performance evaluation.
+
+---
+
+## Author
+
+**Bhakti Shinde**
+
+B.Tech — Information Technology
+
+[GitHub Profile](https://github.com/Bhakti2007-hub)
+
+---
+
+*Exploring the intersection of distributed scientific computing, resource optimization, and quantum computational methods.*
