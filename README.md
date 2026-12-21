@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Quantum Computing for Distributed Scientific Data Placement and Resource Optimization
 
 **A scientific computing platform exploring intelligent data placement, distributed resource allocation, workload scheduling, and quantum-inspired optimization.**
@@ -262,3 +263,7 @@ B.Tech — Information Technology
 ---
 
 *Exploring the intersection of distributed scientific computing, resource optimization, and quantum computational methods.*
+=======
+# Quantum-Distributed-Data-Optimization
+A scientific computing platform for distributed data placement, resource allocation, workload scheduling, and classical versus quantum optimization experiments.
+>>>>>>> d8b59f1da2326a0f4113387b2596aad6e89504d0
